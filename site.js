@@ -87,6 +87,7 @@
     }
   }
 
+
   const page = document.body.dataset.page;
 
   /* Compounds page: industry routed on the hash */
@@ -176,7 +177,7 @@
               <h1 id="d-h"><span class="dcode">${esc(p.code)}</span><span class="sr">, </span><span class="dname" style="display:block">${esc(p.name)}</span></h1>
               ${p.grade ? `<p class="dgrade">${pips(p.grade)} ${esc(p.grade)} grade</p>` : ""}
             </div>
-            <p class="lead">${esc(p.use)}.</p>
+            <p class="lead dlead">${esc(p.use)}.</p>
           </div>
         </div>
       </section>

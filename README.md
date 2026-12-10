@@ -28,4 +28,4 @@ python3 -m http.server 8000
 
 ## Status
 
-Demo version. Values shown in square brackets (US address, phone, email, lead times, certificates) are placeholders to be replaced with final information. The quote form does not send yet.
+Demo version. Values shown in square brackets (US address, phone, email, lead times, certificates) are placeholders to be replaced with final information. The quote form does not send yet. Pages carry a `noindex` tag so the demo stays out of search results; remove it at launch.
