@@ -373,3 +373,15 @@ html.io .kf{background-origin:border-box}
 .dlead{margin-top:14px}
 @media(max-width:560px){.reg{grid-template-columns:1fr}.reg dt{border-bottom:0;padding-bottom:0;padding-right:0}.reg dd{padding-top:2px}}
 .brand{line-height:0}
+
+/* Route arrow: one smooth line with a light travelling from Poland to the USA */
+.route i{animation:none;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(238,127,26,.18),var(--or));overflow:visible}
+.route i::before{content:"";position:absolute;top:50%;left:0;width:34px;height:4px;margin-top:-2px;border-radius:4px;background:linear-gradient(90deg,transparent,#ffc48a);box-shadow:0 0 10px rgba(255,170,90,.7);opacity:0;animation:travel 2.4s cubic-bezier(.45,0,.25,1) infinite}
+.route i::after{content:"";position:absolute;right:1px;top:50%;width:9px;height:9px;border:solid var(--or);border-width:2px 2px 0 0;border-left:0;border-bottom:0;transform:translateY(-50%) rotate(45deg);border-radius:0 2px 0 0}
+@keyframes travel{0%{left:0;opacity:0}15%{opacity:1}80%{opacity:1}100%{left:calc(100% - 34px);opacity:0}}
+@media(max-width:480px){
+ .route i{width:2px;height:40px;margin-left:24px;background:linear-gradient(180deg,rgba(238,127,26,.18),var(--or))}
+ .route i::before{left:50%;top:0;width:4px;height:22px;margin:0 0 0 -2px;background:linear-gradient(180deg,transparent,#ffc48a);animation-name:travelv}
+ .route i::after{right:auto;left:50%;top:auto;bottom:1px;transform:translateX(-50%) rotate(135deg)}
+ @keyframes travelv{0%{top:0;opacity:0}15%{opacity:1}80%{opacity:1}100%{top:calc(100% - 22px);opacity:0}}
+}
