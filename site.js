@@ -2,7 +2,7 @@
 {
   const P = window.TW_PRODUCTS || [];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const GRADES = { "Standard": 1, "Premium": 2, "Premium Plus": 3 };
+  const GRADES = { "Economy": 1, "Premium": 2, "Premium Plus": 3 };
   const pips = g => GRADES[g] ? `<span class="pips" aria-hidden="true">${[1, 2, 3].map(i => `<i class="${i <= GRADES[g] ? "on" : ""}"></i>`).join("")}</span>` : "";
   const kg = n => n.toLocaleString("en-US");
 
@@ -162,7 +162,7 @@
         document.title = "Compound details | Twargum USA";
         return;
       }
-      document.title = `${p.code} ${p.name} | Twargum USA`;
+      document.title = `${p.code}${p.grade ? " " + p.grade : ""} ${p.name} | Twargum USA`;
       const main = IND[p.ind[0]];
       const fam = p.fam ? P.filter(x => x.fam === p.fam) : [];
       const row = (label, v, unit, note) => v ? `<tr><th scope="row">${label}${note ? `<br><small style="font-size:13px">${note}</small>` : ""}</th><td>${esc(v)} <small>${unit}</small></td></tr>` : "";

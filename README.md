@@ -8,7 +8,7 @@ Static demo website for Twargum USA, the North American supply arm of Twargum, a
 |---|---|
 | `index.html` | Home |
 | `compounds.html` | Compound catalog with industry filters (`compounds.html#automotive`, `#conveyor`, `#footwear`, `#technical`, `#tire`, `#flame`, `#general`) |
-| `compound.html` | Compound detail page, selected by link (e.g. `compound.html#tw-21`) |
+| `compound.html` | Compound detail page, selected by link (e.g. `compound.html#tw-21`, `compound.html#tw-5-premium`) |
 | `custom.html` | Custom mixing |
 | `about.html` | Company information |
 | `contact.html` | Quote request form (`contact.html#tw-21` pre-fills the compound code) |
