@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a quote | Twargum USA</title>
+<meta name="description" content="Request a quote, datasheet or sample for Twargum rubber compounds. A compound specialist replies within one business day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="contact">
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="index.html" aria-label="Twargum USA home"><img src="img/logo-white.png" alt="Twargum" width="107" height="34"><span>USA</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav id="site-nav" aria-label="Main">
+   <a href="compounds.html">Compounds</a>
+   <a href="custom.html">Custom mixing</a>
+   <a href="about.html">About</a>
+   <a href="contact.html" aria-current="page">Contact</a>
+   <a class="btn" href="contact.html">Request a quote</a>
+  </nav>
+ </div>
+</header>
+<main>
+<section class="hero page" aria-labelledby="h1" style="min-height:clamp(240px,28vw,320px)">
+ <img src="img/sheet-roll.jpg" alt="" width="550" height="550">
+ <div class="wrap">
+  <p class="crumbs"><a href="index.html">Home</a> / Contact</p>
+  <h1 id="h1">Request a quote</h1>
+  <p class="lead">Datasheet, sample or price: tell us what you run and how much.</p>
+ </div>
+</section>
+<section class="band">
+ <div class="wrap q">
+  <div class="side">
+   <p class="lead">A compound specialist replies within <span class="ph">[1 business day]</span>.</p>
+   <dl>
+    <dt>Phone</dt><dd><span class="ph">[+1 (000) 000-0000]</span></dd>
+    <dt>Email</dt><dd><span class="ph">[sales@twargum-domain]</span></dd>
+    <dt>US office</dt><dd><span class="ph">[Street, City, ST ZIP]</span></dd>
+    <dt>Headquarters and plant</dt><dd>Lubelska 7, 59-970 Zawidów, Poland</dd>
+   </dl>
+  </div>
+  <div>
+   <form id="quote-form" novalidate>
+    <div class="f"><label for="q-name">Name <em>*</em></label><input id="q-name" name="name" autocomplete="name" required></div>
+    <div class="f"><label for="q-company">Company <em>*</em></label><input id="q-company" name="company" autocomplete="organization" required></div>
+    <div class="f"><label for="q-email">Work email <em>*</em></label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="f"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel"></div>
+    <div class="f"><label for="q-ind">Industry</label><select id="q-ind" name="industry"><option value="">Select</option><option>Automotive parts</option><option>Conveyor belts</option><option>Footwear soles</option><option>Technical goods</option><option>Tire &amp; tread</option><option>Flame retardant</option><option>Other</option></select></div>
+    <div class="f"><label for="q-vol">Monthly volume</label><select id="q-vol" name="volume"><option value="">Select</option><option>Trial / sample</option><option>1 to 5 pallets</option><option>5 to 20 pallets</option><option>20+ pallets</option></select></div>
+    <div class="f full"><label for="q-code">Compound code, if you know it</label><input id="q-code" name="code" placeholder="e.g. TW-21"></div>
+    <div class="f full"><label for="q-msg">What do you need?</label><textarea id="q-msg" name="message"></textarea></div>
+    <button class="btn" type="submit">Send request</button>
+    <p class="fine">Preview: this form doesn't send yet.</p>
+   </form>
+   <div id="quote-done" hidden tabindex="-1">
+    <h2>Request received</h2>
+    <p>Thanks, <span class="who"></span>. A compound specialist will reply within <span class="ph">[1 business day]</span>.</p>
+    <p>Preview only: nothing was sent.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div><img src="img/logo-white.png" alt="Twargum" width="94" height="30" loading="lazy"><p style="margin-top:14px;max-width:34ch">SBR/NR rubber compounds for North American manufacturers. Mixed in Poland, stocked in the USA.</p></div>
+   <div><h2>Compounds</h2><ul><li><a href="compounds.html#automotive">Automotive parts</a></li><li><a href="compounds.html#conveyor">Conveyor belts</a></li><li><a href="compounds.html#footwear">Footwear soles</a></li><li><a href="compounds.html#technical">Technical goods</a></li><li><a href="compounds.html#tire">Tire &amp; tread</a></li><li><a href="compounds.html#flame">Flame retardant</a></li></ul></div>
+   <div><h2>Twargum USA</h2><ul><li><span class="ph">[Street, City, ST ZIP]</span></li><li><span class="ph">[+1 (000) 000-0000]</span></li><li><span class="ph">[sales@twargum-domain]</span></li><li><a href="custom.html">Custom mixing</a></li><li><a href="about.html">About Twargum</a></li></ul></div>
+   <div><h2>Headquarters and plant</h2><ul><li>Twargum Sp.J.</li><li>Lubelska 7</li><li>59-970 Zawidów, Poland</li><li>+48 75 611 61 69</li></ul></div>
+  </div>
+  <p class="legal"><span>© <span id="year"></span> Twargum Sp.J. All rights reserved.</span><span>VAT PL 6152062642</span></p>
+ </div>
+</footer>
+<script src="products.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
