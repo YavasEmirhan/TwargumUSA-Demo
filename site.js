@@ -68,9 +68,14 @@
 
   /* World map on About: animate only while it is on screen */
   const wmap = document.querySelector(".wmap");
-  if (wmap && "IntersectionObserver" in window) {
-    new IntersectionObserver(es => es.forEach(e => wmap.classList.toggle("run", e.isIntersecting)), { rootMargin: "80px" }).observe(wmap);
-  } else if (wmap) wmap.classList.add("run");
+  if (wmap) {
+    const svg = wmap.querySelector("svg");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const set = on => { wmap.classList.toggle("run", on); if (svg.pauseAnimations) on && !still ? svg.unpauseAnimations() : svg.pauseAnimations(); };
+    set(false);
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => set(e.isIntersecting)), { rootMargin: "80px" }).observe(wmap);
+    else set(true);
+  }
 
   /* Expanding photo strip */
   const items = [...document.querySelectorAll(".acc-i")];
