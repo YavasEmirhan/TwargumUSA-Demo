@@ -66,6 +66,12 @@
     rest[0]?.querySelector("a")?.focus();
   });
 
+  /* World map on About: animate only while it is on screen */
+  const wmap = document.querySelector(".wmap");
+  if (wmap && "IntersectionObserver" in window) {
+    new IntersectionObserver(es => es.forEach(e => wmap.classList.toggle("run", e.isIntersecting)), { rootMargin: "80px" }).observe(wmap);
+  } else if (wmap) wmap.classList.add("run");
+
   /* Expanding photo strip */
   const items = [...document.querySelectorAll(".acc-i")];
   const open = el => items.forEach(i => i.toggleAttribute("data-open", i === el));

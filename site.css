@@ -262,7 +262,7 @@ footer a:hover{color:var(--ink)}
 @media(max-width:480px){.fg{grid-template-columns:1fr}}
 
 /* Page hero with overlapping title panel (compounds) */
-.phero{position:relative;height:clamp(300px,34vw,440px);background:#1b1c1e;margin-bottom:clamp(90px,10vw,130px)}
+.phero{position:relative;height:clamp(300px,34vw,440px);background:#1b1c1e;margin-bottom:clamp(90px,10vw,130px);overflow-x:clip}
 .phero>img{width:100%;height:100%;object-fit:cover;display:block;opacity:.75}
 .phero .wrap{position:absolute;left:0;right:0;bottom:calc(-1 * clamp(70px,8vw,110px))}
 .ptitle{background:var(--or);color:var(--dark);max-width:620px;padding:clamp(26px,3.4vw,44px)}
@@ -396,19 +396,36 @@ html.io .kf{background-origin:border-box}
 .ibanner h1,.ibanner h2{position:absolute;z-index:1;left:clamp(20px,3vw,40px);bottom:clamp(18px,2.6vw,34px);margin:0;color:#fff;max-width:20ch}
 /* About: key facts written as words, not counts */
 .kf.words b{font-size:clamp(26px,2.7vw,36px)}
-/* About: supply route that fans out from Twargum to the world */
-.fanroute{grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr)}
-.fan{align-self:center;display:block;height:80px}
-.fan svg{display:block;width:100%;height:100%;overflow:visible}
-.fan path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.fan .b{stroke:rgba(238,127,26,.6);stroke-width:1.5}
-.fan .l{stroke:#ffc48a;stroke-width:3;stroke-dasharray:14 100;stroke-dashoffset:14;opacity:0;filter:drop-shadow(0 0 4px rgba(255,170,90,.8));animation:fanlight 2.6s cubic-bezier(.45,0,.25,1) infinite}
-.fan .l:nth-of-type(5){animation-delay:.35s}.fan .l:nth-of-type(6){animation-delay:.7s}
-.fan circle{fill:var(--or)}
-@keyframes fanlight{0%{stroke-dashoffset:14;opacity:0}12%{opacity:1}82%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
-.route .globe{width:18px;height:18px;fill:none;stroke:var(--or);stroke-width:1.8;vertical-align:-3px;margin-right:7px}
-@media(max-width:480px){.fanroute{grid-template-columns:1fr}.fan{position:relative;height:96px;width:80px;margin-left:12px}.fan svg{position:absolute;left:0;top:0;width:96px;height:80px;transform-origin:0 0;transform:translateX(80px) rotate(90deg)}}
-@media(prefers-reduced-motion:reduce){.fan .l{display:none}}
+/* About: world map. Arcs leave Twargum continent by continent and light up the land where they arrive.
+   Static by default (all routes and areas lit); the loop runs only while the map is on screen. */
+.wmap{position:relative;margin:clamp(40px,5vw,68px) 0 0;padding:0}
+.wm-svg{display:block;width:100%;height:auto;overflow:visible}
+.wm-land,.wm-lit{fill:none;stroke-linecap:round;stroke-dasharray:0 2;stroke-width:1.12}
+.wm-land{stroke:rgba(255,255,255,.2)}
+.wm-lit{stroke:#ffb36b}
+.wm-end{fill:#fff}
+.wm-arc,.wm-head{fill:none;stroke-linecap:round}
+.wm-arc{stroke:#ee7f1a;stroke-width:1;stroke-dasharray:100 102;stroke-dashoffset:0;opacity:.55}
+.wm-head{stroke:#ffd2a6;stroke-width:2.1;stroke-dasharray:4 200;stroke-dashoffset:-96;opacity:0}
+.wm-glow{opacity:1}
+.wm-home{position:absolute;width:clamp(36px,4.6vw,62px);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center}
+.wm-home::before{content:"";position:absolute;inset:-6%;border-radius:50%;background:#232427;box-shadow:0 0 0 1px rgba(238,127,26,.5)}
+.wm-home img{position:relative;width:82%;height:auto}
+.wm-halo{position:absolute;inset:-55%;border-radius:50%;background:radial-gradient(circle,rgba(238,127,26,.32),rgba(238,127,26,0) 64%)}
+.wm-label{position:absolute;transform:translate(-50%,calc(-100% - clamp(30px,3.6vw,46px)));background:rgba(23,24,26,.9);border:1px solid rgba(255,255,255,.14);border-radius:3px;padding:6px 11px;font-size:13px;line-height:1.35;color:var(--mute);white-space:nowrap;text-align:center}
+.wm-label b{display:block;color:#fff;font-size:14px}
+@media(prefers-reduced-motion:no-preference){
+ .wm-arc{animation:wmdraw var(--cycle) linear infinite both}
+ .wm-head{animation:wmhead var(--cycle) linear infinite both}
+ .wm-glow{animation:wmglow var(--cycle) ease-out infinite both}
+ .wm-halo{animation:wmhalo 2.8s ease-in-out infinite}
+ html.js .wmap:not(.run) :is(.wm-arc,.wm-head,.wm-glow,.wm-halo){animation-play-state:paused}
+}
+@keyframes wmdraw{0%{stroke-dashoffset:100;opacity:1}10%{stroke-dashoffset:0;opacity:1}18%{opacity:.5}64%{opacity:.5}74%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes wmhead{0%{stroke-dashoffset:4;opacity:1}10%{stroke-dashoffset:-96;opacity:1}12%{stroke-dashoffset:-96;opacity:0}100%{stroke-dashoffset:-96;opacity:0}}
+@keyframes wmglow{0%,9%{opacity:0}14%{opacity:1}64%{opacity:1}74%{opacity:0}100%{opacity:0}}
+@keyframes wmhalo{0%,100%{transform:scale(.8);opacity:.55}50%{transform:scale(1.08);opacity:1}}
+@media(max-width:560px){.wmap{margin:78px -20px 0;overflow-x:clip}.wm-land{stroke:rgba(255,255,255,.3)}.wm-home{width:30px}.wm-halo{inset:-45%}.wm-arc{stroke-width:2}.wm-head{stroke-width:4}.wm-label{font-size:11px;padding:4px 8px;transform:translate(-50%,calc(-100% - 22px))}.wm-label b{font-size:12px}}
 /* Industry pages: banner title, lead, long-form text and questions */
 .ibanner h1{font-size:clamp(32px,4.4vw,54px)}
 .ihead{padding-top:clamp(28px,3.4vw,44px);padding-bottom:clamp(8px,1.5vw,16px)}
@@ -428,3 +445,5 @@ html.io .kf{background-origin:border-box}
 .faq p{color:var(--mute);padding:0 0 22px;max-width:62ch}
 .faq a,.prose a{color:var(--or2)}
 @media(prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
+/* No sideways scroll on small screens while images settle */
+body{overflow-x:clip}
