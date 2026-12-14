@@ -103,7 +103,9 @@ img{max-width:100%}
 .why span{color:var(--mute);font-size:15.5px}
 @media(max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .why.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:560px){.why,.why.two{grid-template-columns:1fr}}
+.why.five{grid-template-columns:repeat(6,minmax(0,1fr))}.why.five li{grid-column:span 2}.why.five li:nth-child(n+4){grid-column:span 3}
+@media(max-width:900px){.why.five{grid-template-columns:repeat(2,minmax(0,1fr))}.why.five li,.why.five li:nth-child(n+4){grid-column:auto}.why.five li:last-child{grid-column:1/-1}}
+
 
 /* Split media blocks */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
@@ -248,7 +250,7 @@ form .btn{justify-self:start}
 
 /* Footer */
 footer{background:var(--dark);color:var(--mute);font-size:15px;padding:56px 0 34px}
-.fg{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px}
+.fg{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:32px}
 footer img{height:30px;width:auto}
 footer h2{font-size:15px;font-stretch:100%;color:var(--ink);margin-bottom:10px}
 footer ul{list-style:none;margin:0;padding:0}
@@ -309,7 +311,8 @@ footer a:hover{color:var(--ink)}
 .oicons svg{width:34px;height:34px;stroke:var(--dark);fill:none;stroke-width:1.8}
 .oicons .ph{background:rgba(0,0,0,.08);border-color:var(--dark)}
 @media(max-width:900px){.obox-in{grid-template-columns:1fr}}
-@media(max-width:520px){.oicons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.oicons.five{grid-template-columns:repeat(6,minmax(0,1fr))}.oicons.five li{grid-column:span 2}.oicons.five li:nth-child(n+4){grid-column:span 3}
+@media(max-width:520px){.oicons,.oicons.five{grid-template-columns:repeat(2,minmax(0,1fr))}.oicons.five li,.oicons.five li:nth-child(n+4){grid-column:auto}}
 
 /* Industry figure with fade */
 .ifig{margin:0;position:relative;border-radius:3px;overflow:hidden;background:#111;aspect-ratio:4/3}
@@ -366,7 +369,6 @@ html.io .kf.in{background-size:100% 2px}
 html.io .kf{background-origin:border-box}
 
 /* US flag badge next to the logo */
-.brand img.usflag{height:18px;width:34px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.28),0 2px 6px rgba(0,0,0,.35);filter:none}
 
 /* Alignment pass */
 .dhead{grid-template-columns:1fr;gap:0}
@@ -385,3 +387,23 @@ html.io .kf{background-origin:border-box}
  .route i::after{right:auto;left:50%;top:auto;bottom:1px;transform:translateX(-50%) rotate(135deg)}
  @keyframes travelv{0%{top:0;opacity:0}15%{opacity:1}80%{opacity:1}100%{top:calc(100% - 22px);opacity:0}}
 }
+@media(max-width:560px){.why,.why.two,.why.five{grid-template-columns:1fr}.why.five li:last-child{grid-column:auto}}
+/* Industry banner on the compounds browser: photo with the industry title over it */
+.ibanner{aspect-ratio:auto;height:clamp(180px,22vw,280px)}
+.ibanner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,24,26,.88) 0%,rgba(23,24,26,.55) 45%,rgba(23,24,26,.1) 100%)}
+.ibanner h2{position:absolute;z-index:1;left:clamp(20px,3vw,40px);bottom:clamp(18px,2.6vw,34px);margin:0;color:#fff;max-width:20ch}
+/* About: key facts written as words, not counts */
+.kf.words b{font-size:clamp(26px,2.7vw,36px)}
+/* About: supply route that fans out from Twargum to the world */
+.fanroute{grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr)}
+.fan{align-self:center;display:block;height:80px}
+.fan svg{display:block;width:100%;height:100%;overflow:visible}
+.fan path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.fan .b{stroke:rgba(238,127,26,.6);stroke-width:1.5}
+.fan .l{stroke:#ffc48a;stroke-width:3;stroke-dasharray:14 100;stroke-dashoffset:14;opacity:0;filter:drop-shadow(0 0 4px rgba(255,170,90,.8));animation:fanlight 2.6s cubic-bezier(.45,0,.25,1) infinite}
+.fan .l:nth-of-type(5){animation-delay:.35s}.fan .l:nth-of-type(6){animation-delay:.7s}
+.fan circle{fill:var(--or)}
+@keyframes fanlight{0%{stroke-dashoffset:14;opacity:0}12%{opacity:1}82%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+.route .globe{width:18px;height:18px;fill:none;stroke:var(--or);stroke-width:1.8;vertical-align:-3px;margin-right:7px}
+@media(max-width:480px){.fanroute{grid-template-columns:1fr}.fan{position:relative;height:96px;width:80px;margin-left:12px}.fan svg{position:absolute;left:0;top:0;width:96px;height:80px;transform-origin:0 0;transform:translateX(80px) rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){.fan .l{display:none}}

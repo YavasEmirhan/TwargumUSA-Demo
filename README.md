@@ -1,6 +1,6 @@
 # Twargum USA – Website Demo
 
-Static demo website for Twargum USA, the North American supply arm of Twargum, a rubber compound manufacturer based in Zawidów, Poland.
+Static demo website for Twargum, a rubber compound manufacturer based in Zawidów, Poland, supplying manufacturers worldwide.
 
 ## Pages
 
@@ -28,4 +28,4 @@ python3 -m http.server 8000
 
 ## Status
 
-Demo version. Values shown in square brackets (US address, phone, email, lead times, certificates) are placeholders to be replaced with final information. The quote form does not send yet. Pages carry a `noindex` tag so the demo stays out of search results; remove it at launch.
+Demo version. Values shown in square brackets (such as the sales email) are placeholders to be replaced with final information. The quote form does not send yet. Pages carry a `noindex` tag so the demo stays out of search results; remove it at launch.

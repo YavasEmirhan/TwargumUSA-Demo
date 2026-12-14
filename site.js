@@ -7,9 +7,9 @@
   const kg = n => n.toLocaleString("en-US");
 
   const IND = {
-    all: { label: "All compounds", img: "compound-slabs.jpg", title: "All 40 compounds",
+    all: { label: "All compounds", img: "compound-slabs.jpg", title: "All compounds",
       text: "Every Twargum compound in one list. Pick an industry above to see the compounds made for it and what to expect from them.",
-      uses: ["Automotive parts", "Conveyor belts", "Footwear soles", "Technical goods", "Tire and tread", "Flame-retardant applications"] },
+      uses: ["Automotive parts", "Conveyor belts", "Footwear soles", "Technical goods", "Tire retreading", "Flame-retardant applications"] },
     automotive: { label: "Automotive parts", img: "auto-parts.jpg", title: "Compounds for automotive parts",
       text: "SBR/NR compounds for molded and extruded automotive rubber parts and spare parts. Choose by strength class (TW-20, TW-21) or by abrasion rating (TW-30, TW-31), or start from the general-purpose TW-5 grades.",
       uses: ["Molded rubber parts", "Extruded profiles", "Spare parts for the aftermarket", "Parts with high wear or load"] },
@@ -22,7 +22,7 @@
     technical: { label: "Technical goods", img: "vbelt.jpg", title: "Compounds for technical rubber goods",
       text: "Technical compounds from 50 to 78 Shore A in three grades, including an abrasion-resistant compound for liners and wear parts.",
       uses: ["Molded and extruded industrial parts", "Soft and hard parts", "Liners and wear parts", "Your own cure package (masterbatch)"] },
-    tire: { label: "Tire & tread", img: "tire-building.jpg", title: "Tire and tread compounds",
+    tire: { label: "Tire retreading", img: "tire-building.jpg", title: "Compounds for tire retreading",
       text: "Mold-cure tread and tire compounds for OTR, truck highway, truck construction, passenger car, forklift solid, agricultural and 4x4 off-road tires.",
       uses: ["OTR tires", "Truck highway and construction treads", "Passenger car treads", "Forklift solid tires", "Agricultural tires", "4x4 and off-road tires"] },
     flame: { label: "Flame retardant", img: "conveyor-mine.jpg", title: "Flame-retardant compound",
@@ -94,7 +94,7 @@
   if (page === "compounds") {
     const tabs = document.querySelector("#itabs");
     const heroImg = document.querySelector("#ind-img");
-    tabs.innerHTML = ORDER.map(k => `<a href="#${k}" data-k="${k}">${esc(IND[k].label)}<span class="n">${inInd(k).length}</span></a>`).join("");
+    tabs.innerHTML = ORDER.map(k => `<a href="#${k}" data-k="${k}">${esc(IND[k].label)}</a>`).join("");
     let expanded = false;
     document.querySelector("#cards").addEventListener("click", e => {
       if (e.target.closest("#show-all")) { expanded = true; show(); document.querySelectorAll("#cards .cc")[12]?.focus(); }
@@ -105,17 +105,10 @@
       const d = IND[k], items = inInd(k);
       tabs.querySelectorAll("a").forEach(a => a.setAttribute("aria-current", a.dataset.k === k));
       document.querySelector("#ind-title").textContent = d.title;
-      document.querySelector("#ind-text").textContent = d.text;
-      document.querySelector("#ind-uses").innerHTML = d.uses.map(u => `<li>${esc(u)}</li>`).join("");
-      const pal = [...new Set(items.flatMap(p => p.pallet))].sort((a, b) => a - b);
-      document.querySelector("#ind-count").textContent = items.length;
-      document.querySelector("#ind-pallet").textContent = pal.length > 1 ? `${kg(pal[0])} to ${kg(pal[pal.length - 1])} kg` : `${kg(pal[0])} kg`;
-      const hs = items.map(p => p.hardness).filter(Boolean).map(h => parseInt(h));
-      document.querySelector("#ind-hard").textContent = hs.length ? `${Math.min(...hs)} to ${Math.max(...hs)}` : "n/a";
       const lim = k === "all" && !expanded ? 12 : items.length;
       document.querySelector("#cards").innerHTML = items.slice(0, lim).map(card).join("") +
-        (lim < items.length ? `<li class="more-li"><button type="button" class="btn ghost" id="show-all">Show all ${items.length} compounds</button></li>` : "");
-      document.querySelector("#cards-h").textContent = k === "all" ? "All compounds" : `${items.length} compound${items.length > 1 ? "s" : ""} for ${d.label.toLowerCase()}`;
+        (lim < items.length ? `<li class="more-li"><button type="button" class="btn ghost" id="show-all">Show all compounds</button></li>` : "");
+      document.querySelector("#cards-h").textContent = k === "all" ? "All compounds" : `Compounds for ${d.label.toLowerCase()}`;
       if (!heroImg.src.endsWith("img/" + d.img)) {
         heroImg.classList.add("out");
         setTimeout(() => { heroImg.src = "img/" + d.img; heroImg.onload = () => heroImg.classList.remove("out"); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 300);
@@ -215,9 +208,9 @@
           <div class="box">
             <h3>Supply</h3>
             <ul>
-              <li><b>Form</b>: thickness, width and strip cut to your line</li>
+              <li><b>Form</b>: wig-wag or strip, thickness and width to your specifications</li>
               <li><b>Pallet</b>: ${p.pallet.map(kg).join(" or ")} kg</li>
-              <li><b>Ships from</b>: <span class="ph">[US warehouse, City, ST]</span></li>
+              <li><b>Ships from</b>: Zawidów, Poland</li>
             </ul>
           </div>
           <div class="box">
@@ -246,7 +239,7 @@
     if (p) {
       form.querySelector("#q-code").value = p.code;
       form.querySelector("#q-msg").value = `Please send the datasheet and pricing for ${p.code} (${p.name}${p.grade ? ", " + p.grade : ""}).`;
-      const ind = { automotive: "Automotive parts", conveyor: "Conveyor belts", footwear: "Footwear soles", technical: "Technical goods", tire: "Tire & tread", flame: "Flame retardant" }[p.ind.find(k => k !== "general")];
+      const ind = { automotive: "Automotive parts", conveyor: "Conveyor belts", footwear: "Footwear soles", technical: "Technical goods", tire: "Tire retreading", flame: "Flame retardant" }[p.ind.find(k => k !== "general")];
       if (ind) form.querySelector("#q-ind").value = ind;
     }
     form.addEventListener("submit", e => {
