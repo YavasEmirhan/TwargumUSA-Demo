@@ -19,7 +19,7 @@ The old demo addresses (`compounds.html`, `compound.html#…`, `custom.html`, `a
 ## SEO
 
 - Unique title, description and canonical URL on every page, Open Graph and Twitter preview tags
-- JSON-LD structured data: Organization, WebSite, CollectionPage, ItemList, Product, FAQPage, BreadcrumbList
+- JSON-LD structured data: Organization, WebSite, CollectionPage, ItemList, FAQPage, BreadcrumbList
 - `sitemap.xml`, `robots.txt`, `llms.txt`, `404.html`, favicon and share image
 
 ## Status
