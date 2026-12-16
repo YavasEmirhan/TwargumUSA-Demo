@@ -26,7 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add("js")</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://twargumcompounds.com/#organization","name":"Twargum","legalName":"Twargum Spółka Jawna","url":"https://twargumcompounds.com/","logo":{"@type":"ImageObject","url":"https://twargumcompounds.com/img/logo-square.png","width":512,"height":512},"image":"https://twargumcompounds.com/img/og-image.jpg","description":"Manufacturer of SBR/NR rubber compounds and industrial rubber products, with headquarters, plant and laboratory in Zawidów, Poland.","foundingDate":"2009","vatID":"PL6152062642","telephone":"+48 75 611 61 69","areaServed":"Worldwide","address":{"@type":"PostalAddress","streetAddress":"Lubelska 7","postalCode":"59-970","addressLocality":"Zawidów","addressCountry":"PL"},"contactPoint":{"@type":"ContactPoint","telephone":"+48 75 611 61 69","contactType":"sales"}},{"@type":"WebSite","@id":"https://twargumcompounds.com/#website","name":"Twargum","url":"https://twargumcompounds.com/","publisher":{"@id":"https://twargumcompounds.com/#organization"},"inLanguage":"en-US"},{"@type":"WebPage","@id":"https://twargumcompounds.com/#webpage","url":"https://twargumcompounds.com/","name":"Rubber Compound Manufacturer | SBR/NR Compounds | Twargum","description":"SBR/NR rubber compounds for automotive parts, conveyor belts, footwear soles, technical goods and tire retreading. Made in Poland, lab-tested every lot.","isPartOf":{"@id":"https://twargumcompounds.com/#website"},"about":{"@id":"https://twargumcompounds.com/#organization"},"inLanguage":"en-US"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://twargumcompounds.com/#organization","name":"Twargum","legalName":"Twargum Spółka Jawna","url":"https://twargumcompounds.com/","logo":{"@type":"ImageObject","url":"https://twargumcompounds.com/img/logo-square.png","width":512,"height":512},"image":"https://twargumcompounds.com/img/og-image.jpg","description":"Manufacturer of SBR/NR rubber compounds and industrial rubber products, with headquarters, plant and laboratory in Zawidów, Poland.","foundingDate":"2009","vatID":"PL6152062642","telephone":"+48 75 611 61 69","email":"sales@twargum.pl","areaServed":"Worldwide","address":{"@type":"PostalAddress","streetAddress":"Lubelska 7","postalCode":"59-970","addressLocality":"Zawidów","addressCountry":"PL"},"contactPoint":[{"@type":"ContactPoint","telephone":"+48 75 611 61 69","email":"sales@twargum.pl","contactType":"sales"},{"@type":"ContactPoint","email":"poczta@twargum.pl","contactType":"customer service"}]},{"@type":"WebSite","@id":"https://twargumcompounds.com/#website","name":"Twargum","url":"https://twargumcompounds.com/","publisher":{"@id":"https://twargumcompounds.com/#organization"},"inLanguage":"en-US"},{"@type":"WebPage","@id":"https://twargumcompounds.com/#webpage","url":"https://twargumcompounds.com/","name":"Rubber Compound Manufacturer | SBR/NR Compounds | Twargum","description":"SBR/NR rubber compounds for automotive parts, conveyor belts, footwear soles, technical goods and tire retreading. Made in Poland, lab-tested every lot.","isPartOf":{"@id":"https://twargumcompounds.com/#website"},"about":{"@id":"https://twargumcompounds.com/#organization"},"inLanguage":"en-US"}]}</script>
 </head>
 <body data-page="home">
 <header class="top">
@@ -43,12 +43,26 @@
  </div>
 </header>
 <main>
-<section class="hero big" aria-labelledby="h1">
- <img src="img/mill-sheet.jpg" alt="Rubber compound sheet coming off the rolls of a mixing mill" width="1000" height="750" fetchpriority="high" style="object-position:60% 50%">
+<section class="hero big hs" aria-labelledby="h1" aria-roledescription="carousel">
+ <div class="hs-media">
+  <picture class="hs-img is-on"><img src="img/hero-wigwag-1920.jpg" srcset="img/hero-wigwag-960.jpg 960w, img/hero-wigwag-1920.jpg 1920w" sizes="100vw" alt="Wig-wag folded sheets of rubber compound" width="1920" height="1280" fetchpriority="high" style="object-position:70% 50%"></picture>
+  <picture class="hs-img"><source media="(max-width:700px)" data-srcset="img/hero-truck-m.jpg"><img data-src="img/hero-truck-1920.jpg" alt="Twargum truck in front of the plant in Zawidów, Poland" width="1920" height="1097" style="object-position:70% 60%"></picture>
+  <picture class="hs-img"><img data-src="img/hero-lab-1920.jpg" data-srcset="img/hero-lab-960.jpg 960w, img/hero-lab-1920.jpg 1920w" sizes="100vw" alt="Tensile test of a compound sample in the Twargum laboratory" width="1920" height="1080" style="object-position:62% 40%"></picture>
+ </div>
  <div class="wrap">
-  <h1 id="h1">Consistent quality. Lot after lot.</h1>
+  <div class="hs-titles">
+   <h1 id="h1" class="hs-t is-on">Consistent quality. Lot after lot.</h1>
+   <p class="hs-t" aria-hidden="true">From Zawidów to production lines worldwide.</p>
+   <p class="hs-t" aria-hidden="true">Every lot tested before it ships.</p>
+  </div>
   <p class="lead">SBR/NR compounds for automotive parts, conveyor belts, footwear, technical goods and tire retreading. Mixed in Poland, tested in our own lab, delivered worldwide.</p>
   <div class="acts"><a class="btn" href="compounds/">Explore compounds</a><a class="btn ghost" href="contact/">Request a quote</a></div>
+  <div class="hs-ctl" aria-label="Slides">
+   <button type="button" class="hs-dot" aria-label="Slide 1: Consistent quality" aria-current="true"><i></i></button>
+   <button type="button" class="hs-dot" aria-label="Slide 2: Delivered worldwide"><i></i></button>
+   <button type="button" class="hs-dot" aria-label="Slide 3: Lab-tested lots"><i></i></button>
+   <button type="button" class="hs-pause" aria-label="Pause slides" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pz" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M5 3l8 5-8 5z"/></svg></button>
+  </div>
  </div>
 </section>
 
@@ -65,10 +79,10 @@
  <div class="wrap">
   <div class="shead"><div><h2 id="ind-h">One expertise. Many industries.</h2></div><p class="lead">Since 2009, we have been developing and manufacturing rubber compounds tailored to the specific requirements of a wide range of industries.</p></div>
   <div class="inds">
-   <a class="ind" href="compounds/automotive-parts/"><img src="img/auto-parts.jpg" alt="" loading="lazy" width="589" height="517"><span class="lab"><span><b>Automotive parts</b></span><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a>
+   <a class="ind" href="compounds/automotive-parts/"><img src="img/molded-rings.jpg" alt="" loading="lazy" width="1200" height="800"><span class="lab"><span><b>Automotive parts</b></span><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a>
    <a class="ind" href="compounds/conveyor-belts/"><img src="img/belt-rolls.jpg" alt="" loading="lazy" width="612" height="410"><span class="lab"><span><b>Conveyor belts</b></span><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a>
    <a class="ind" href="compounds/footwear-soles/"><img src="img/soles.jpg" alt="" loading="lazy" width="1000" height="667"><span class="lab"><span><b>Footwear soles</b></span><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a>
-   <a class="ind" href="compounds/technical-rubber-goods/"><img src="img/vbelt.jpg" alt="" loading="lazy" width="1000" height="667"><span class="lab"><span><b>Technical goods</b></span><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a>
+   <a class="ind" href="compounds/technical-rubber-goods/"><img src="img/molded-parts.jpg" alt="" loading="lazy" width="1200" height="800"><span class="lab"><span><b>Technical goods</b></span><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a>
    <a class="ind" href="compounds/tire-retreading/"><img src="img/tire-building.jpg" alt="" loading="lazy" width="1200" height="800"><span class="lab"><span><b>Tire retreading</b></span><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a>
    <a class="ind" href="compounds/flame-retardant/"><img src="img/conveyor-mine.jpg" alt="" loading="lazy" width="1024" height="768"><span class="lab"><span><b>Flame retardant</b></span><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a>
   </div>
@@ -97,7 +111,7 @@
 
 <section class="band alt" aria-labelledby="ab-h">
  <div class="wrap split">
-  <figure><img src="img/li-mill-compound.jpg" alt="Black rubber compound sheet hanging from the rolls of a mixing mill at the Twargum plant" loading="lazy" width="896" height="1340" style="object-position:50% 40%"><figcaption>Compound on the mill at our plant in Zawidów.</figcaption></figure>
+  <figure><img src="img/fleet.jpg" alt="Twargum truck fleet at the plant in Zawidów, Poland" loading="lazy" width="1400" height="933" style="object-position:50% 55%"><figcaption>Our trucks at the plant in Zawidów, Poland.</figcaption></figure>
   <div>
    <h2 id="ab-h">European manufacturing, worldwide supply</h2>
    <p class="lead">Twargum mixes rubber compounds and makes industrial rubber products at its plant in Zawidów, Poland. From there, we supply manufacturers around the world.</p>
@@ -118,7 +132,7 @@
   <div class="fg">
    <div><img src="img/logo-white.png" alt="Twargum" width="94" height="30" loading="lazy"><p style="margin-top:14px;max-width:34ch">SBR/NR rubber compounds for manufacturers worldwide, mixed and tested at our plant in Zawidów, Poland.</p></div>
    <div><h2>Compounds</h2><ul><li><a href="compounds/automotive-parts/">Automotive parts</a></li><li><a href="compounds/conveyor-belts/">Conveyor belts</a></li><li><a href="compounds/footwear-soles/">Footwear soles</a></li><li><a href="compounds/technical-rubber-goods/">Technical goods</a></li><li><a href="compounds/tire-retreading/">Tire retreading</a></li><li><a href="compounds/flame-retardant/">Flame retardant</a></li><li><a href="compounds/general-purpose/">General purpose</a></li></ul></div>
-   <div><h2>Headquarters and plant</h2><ul><li>Twargum Sp.J.</li><li>Lubelska 7</li><li>59-970 Zawidów, Poland</li><li><a href="tel:+48756116169">+48 75 611 61 69</a></li></ul></div>
+   <div><h2>Headquarters and plant</h2><ul><li>Twargum Sp.J.</li><li>Lubelska 7</li><li>59-970 Zawidów, Poland</li><li><a href="tel:+48756116169">+48 75 611 61 69</a></li><li><a href="mailto:sales@twargum.pl">sales@twargum.pl</a></li></ul></div>
   </div>
   <p class="legal"><span>© <span id="year">2026</span> Twargum Sp.J. All rights reserved.</span><span>VAT PL 6152062642</span></p>
  </div>

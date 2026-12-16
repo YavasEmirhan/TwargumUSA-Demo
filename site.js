@@ -37,7 +37,7 @@
     }), { threshold: 0.2 });
     const watch = () => document.querySelectorAll(".split figure, .kf, .kf li, .why li, .types li").forEach(el => { if (!el.classList.contains("in")) io.observe(el); });
     watch();
-    const heroImg = document.querySelector(".hero.big>img");
+    const heroImg = document.querySelector(".hero.big .hs-media");
     if (heroImg) {
       let ticking = false;
       addEventListener("scroll", () => {
@@ -48,6 +48,41 @@
   }
 
 
+
+  /* Home hero slides: rotate every few seconds, pausable, paused off screen and for reduced motion */
+  const hs = document.querySelector(".hs");
+  if (hs) {
+    const imgs = [...hs.querySelectorAll(".hs-img")], titles = [...hs.querySelectorAll(".hs-t")];
+    const dots = [...hs.querySelectorAll(".hs-dot")], pauseBtn = hs.querySelector(".hs-pause");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const DUR = 6500;
+    let cur = 0, timer = null, userPaused = reduce, visible = true;
+    const load = el => {
+      el.querySelectorAll("[data-srcset]").forEach(n => { n.srcset = n.dataset.srcset; n.removeAttribute("data-srcset"); });
+      el.querySelectorAll("img[data-src]").forEach(n => { n.src = n.dataset.src; n.removeAttribute("data-src"); });
+    };
+    const show = i => {
+      cur = (i + imgs.length) % imgs.length;
+      load(imgs[cur]); load(imgs[(cur + 1) % imgs.length]);
+      imgs.forEach((el, k) => el.classList.toggle("is-on", k === cur));
+      titles.forEach((el, k) => { el.classList.toggle("is-on", k === cur); if (k) el.setAttribute("aria-hidden", k === cur ? "false" : "true"); });
+      dots.forEach((d, k) => d.setAttribute("aria-current", k === cur ? "true" : "false"));
+      if (hs.classList.contains("run")) { hs.classList.remove("run"); void hs.offsetWidth; hs.classList.add("run"); }
+    };
+    const stop = () => { clearInterval(timer); timer = null; hs.classList.remove("run"); };
+    const start = () => { if (userPaused || !visible || timer) return; hs.style.setProperty("--hs-t", DUR + "ms"); hs.classList.add("run"); timer = setInterval(() => show(cur + 1), DUR); };
+    dots.forEach((d, k) => d.addEventListener("click", () => { stop(); show(k); start(); }));
+    pauseBtn.addEventListener("click", () => {
+      userPaused = !userPaused;
+      pauseBtn.setAttribute("aria-pressed", userPaused); pauseBtn.setAttribute("aria-label", userPaused ? "Play slides" : "Pause slides");
+      userPaused ? stop() : start();
+    });
+    if (reduce) { pauseBtn.setAttribute("aria-pressed", "true"); pauseBtn.setAttribute("aria-label", "Play slides"); }
+    addEventListener("load", () => load(imgs[1]), { once: true });
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; visible ? start() : stop(); }).observe(hs);
+    document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+    start();
+  }
 
   /* Industry tabs: keep the current tab in view inside the sideways-scrolling strip */
   const tabStrip = document.querySelector("#itabs");

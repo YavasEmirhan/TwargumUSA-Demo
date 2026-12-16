@@ -367,7 +367,7 @@ html.io .kf{border-top-color:transparent;background:linear-gradient(var(--or),va
 html.io .kf.in{background-size:100% 2px}
 .route i{animation:flow 1.4s linear infinite}
 @media(max-width:480px){.route i{animation-name:flowv}}
-.hero.big>img{translate:0 var(--py,0px)}
+
 html.io .kf{background-origin:border-box}
 
 /* US flag badge next to the logo */
@@ -447,3 +447,29 @@ html.io .kf{background-origin:border-box}
 @media(prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
 /* No sideways scroll on small screens while images settle */
 body{overflow-x:clip}
+/* Home hero: three slides, each with its own picture and headline */
+.hs-media{position:absolute;inset:0;translate:0 var(--py,0px)}
+.hs-img{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.hs-img.is-on{opacity:1}
+.hs-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hs-titles{display:grid}
+.hs-t{grid-area:1/1;align-self:end;font-size:clamp(40px,6.2vw,80px);max-width:13ch;font-stretch:122%;font-weight:800;line-height:1.05;margin:0;text-wrap:balance;color:#fff;opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,.7,.2,1);pointer-events:none}
+.hs-t.is-on{opacity:1;transform:none;pointer-events:auto;transition-delay:.25s}
+.hero.big .hs-t::after{content:"";display:block;width:88px;height:4px;background:var(--or);margin-top:22px}
+.hs-ctl{display:flex;align-items:center;gap:8px;margin-top:34px}
+.hs-dot{width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.hs-dot i{display:block;width:34px;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden;position:relative}
+.hs-dot i::after{content:"";position:absolute;inset:0;background:var(--or);transform:scaleX(0);transform-origin:left}
+.hs-dot[aria-current=true] i::after{transform:scaleX(1)}
+.hs.run .hs-dot[aria-current=true] i::after{animation:hsbar var(--hs-t,6.5s) linear both}
+@keyframes hsbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hs-pause{width:44px;height:44px;margin-left:6px;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(23,24,26,.35);cursor:pointer;display:grid;place-items:center}
+.hs-pause svg{width:14px;height:14px;fill:#fff}
+.hs-pause .pl,.hs-pause[aria-pressed=true] .pz{display:none}
+.hs-pause[aria-pressed=true] .pl{display:inline}
+.hs-dot:focus-visible,.hs-pause:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ .hs-img.is-on img{animation:hszoom 9s ease-out both}
+}
+@keyframes hszoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.hs-img,.hs-t{transition:none}}

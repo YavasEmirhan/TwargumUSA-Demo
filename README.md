@@ -24,4 +24,4 @@ The old demo addresses (`compounds.html`, `compound.html#…`, `custom.html`, `a
 
 ## Status
 
-Demo version. Pages carry a `noindex` tag and `robots.txt` blocks crawling so the demo stays out of search results; both change at launch on twargumcompounds.com. Values in square brackets (such as the sales email) are placeholders. The quote form does not send yet.
+Demo version. Pages carry a `noindex` tag and `robots.txt` blocks crawling so the demo stays out of search results; both change at launch on twargumcompounds.com. The quote form does not send yet.
