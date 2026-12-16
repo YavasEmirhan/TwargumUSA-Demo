@@ -1,4 +1,5 @@
 /* Twargum: shared behaviour. */
+const T = (k, d) => ((window.TW_T || {})[k] || d);
 {
   const P = window.TW_PRODUCTS || [];
 
@@ -74,7 +75,7 @@
     dots.forEach((d, k) => d.addEventListener("click", () => { stop(); show(k); start(); }));
     pauseBtn.addEventListener("click", () => {
       userPaused = !userPaused;
-      pauseBtn.setAttribute("aria-pressed", userPaused); pauseBtn.setAttribute("aria-label", userPaused ? "Play slides" : "Pause slides");
+      pauseBtn.setAttribute("aria-pressed", userPaused); pauseBtn.setAttribute("aria-label", userPaused ? T("Play slides", "Play slides") : T("Pause slides", "Pause slides"));
       userPaused ? stop() : start();
     });
     if (reduce) { pauseBtn.setAttribute("aria-pressed", "true"); pauseBtn.setAttribute("aria-label", "Play slides"); }
@@ -127,7 +128,8 @@
     const p = P.find(x => x.slug === location.hash.slice(1).toLowerCase());
     if (p) {
       form.querySelector("#q-code").value = p.code;
-      form.querySelector("#q-msg").value = `Please send the datasheet and pricing for ${p.code} (${p.name}${p.grade ? ", " + p.grade : ""}).`;
+      const nm = ((window.TW_T || {}).names || {})[p.name] || p.name, full = nm + (p.grade ? ", " + p.grade : "");
+      form.querySelector("#q-msg").value = window.TW_T ? T("prefill", "").replace("{code}", p.code).replace("{name}", full) : `Please send the datasheet and pricing for ${p.code} (${full}).`;
       const ind = { automotive: "Automotive parts", conveyor: "Conveyor belts", footwear: "Footwear soles", technical: "Technical goods", tire: "Tire retreading", flame: "Flame retardant" }[p.ind.find(k => k !== "general")];
       if (ind) form.querySelector("#q-ind").value = ind;
     }
@@ -140,7 +142,7 @@
         bad.forEach(i => {
           const m = document.createElement("p");
           m.className = "err"; m.id = i.id + "-err";
-          m.textContent = i.type === "email" && i.value ? "Enter an email address like name@company.com." : "This field is required.";
+          m.textContent = i.type === "email" && i.value ? T("email", "Enter an email address like name@company.com.") : T("required", "This field is required.");
           i.setAttribute("aria-invalid", "true"); i.setAttribute("aria-describedby", m.id);
           i.insertAdjacentElement("afterend", m);
         });

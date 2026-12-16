@@ -14,6 +14,10 @@ Static demo website for Twargum, a rubber compound manufacturer based in Zawidó
 | `/about/` | Company information |
 | `/contact/` | Quote request form (`/contact/#tw-21` pre-fills the compound code) |
 
+## Languages
+
+English at the root, Spanish under `/es/` and Polish under `/pl/`, with the same page structure (e.g. `/es/compounds/tw-21/`, `/pl/about/`). An EN / ES / PL switcher sits in the header, and every page links its language versions with `hreflang` tags and in `sitemap.xml`.
+
 The old demo addresses (`compounds.html`, `compound.html#…`, `custom.html`, `about.html`, `contact.html`) forward to the new pages.
 
 ## SEO
