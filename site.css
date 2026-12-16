@@ -484,3 +484,14 @@ body{overflow-x:clip}
 .catdl-meta{margin-top:14px;font-size:14px;color:var(--mute)}
 @media(max-width:700px){.catdl .wrap{grid-template-columns:1fr}.catdl-cover{max-width:210px}}
 @media(prefers-reduced-motion:reduce){.catdl-cover{transition:none}}
+
+/* About: mascot next to worldwide supply */
+.ws-mascot{padding-bottom:0;overflow:hidden}
+.ws-mascot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:end}
+.ws-mascot .ws-text{align-self:center;padding-bottom:clamp(56px,8vw,108px)}
+.ws-figure{position:relative;display:flex;justify-content:center}
+.ws-figure::before{content:"";position:absolute;inset:8% -10% -20%;background:radial-gradient(closest-side,rgba(242,242,239,.2),rgba(238,127,26,.07) 55%,transparent 75%);pointer-events:none}
+.ws-figure .twargum{max-width:560px}
+.ws-map{padding-top:clamp(40px,5vw,70px)}
+@media(max-width:860px){.ws-mascot .wrap{grid-template-columns:1fr}.ws-mascot .ws-text{padding-bottom:0}.ws-figure .twargum{max-width:420px}}
+.ws-mascot .lead{margin-top:16px}

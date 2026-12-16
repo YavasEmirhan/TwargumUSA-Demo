@@ -1,0 +1,6 @@
+.twargum { position: relative; width: 100%; max-width: 640px; aspect-ratio: 1; }
+.twargum img, .twargum canvas { position: absolute; display: block; }
+.twargum .twargum-body, .twargum canvas { inset: 0; width: 100%; height: 100%; }
+.twargum .twargum-earth { left: 5.5664%; top: 25.9766%; width: 25.3906%; height: 25.3906%; }
+.twargum canvas { pointer-events: none; }
+.twargum.is-live img { opacity: 0; }
