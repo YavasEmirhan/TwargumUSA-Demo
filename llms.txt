@@ -15,6 +15,7 @@
 ## Company
 
 - [All compounds](https://twargumcompounds.com/compounds/): standard compound list with typical values for every compound
+- [Compound catalog (PDF)](https://twargumcompounds.com/downloads/Twargum-Rubber-Compound-Catalog.pdf): 2026–2027 catalog of standard compounds with typical values
 - [Custom mixing](https://twargumcompounds.com/custom-mixing/): how a custom compound is developed, tested and supplied
 - [About Twargum](https://twargumcompounds.com/about/): company details, laboratory and quality system
 - [Request a quote](https://twargumcompounds.com/contact/): quote, datasheet and sample requests

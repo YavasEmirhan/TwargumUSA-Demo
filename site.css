@@ -473,3 +473,14 @@ body{overflow-x:clip}
 }
 @keyframes hszoom{from{transform:scale(1.06)}to{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.hs-img,.hs-t{transition:none}}
+
+/* catalog download */
+.catdl .wrap{display:grid;grid-template-columns:minmax(180px,300px) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.catdl-cover{display:block;transform:rotate(-2.5deg);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.catdl-cover img{display:block;width:100%;height:auto;border-radius:2px;box-shadow:0 2px 0 var(--line),18px 22px 0 -6px var(--or)}
+.catdl-cover:hover{transform:rotate(0)}
+.catdl .lead{margin-top:16px}
+.catdl .btn svg{width:20px;height:20px;margin-right:10px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.catdl-meta{margin-top:14px;font-size:14px;color:var(--mute)}
+@media(max-width:700px){.catdl .wrap{grid-template-columns:1fr}.catdl-cover{max-width:210px}}
+@media(prefers-reduced-motion:reduce){.catdl-cover{transition:none}}
